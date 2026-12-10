@@ -156,7 +156,7 @@ def build_event(ev: pd.Series, season: int) -> pd.DataFrame:
 def connect() -> duckdb.DuckDBPyConnection:
     DATA_DIR.mkdir(exist_ok=True)
     con = duckdb.connect(str(DB_PATH))
-    con.execute((ROOT / "sql" / "raw_schema.sql").read_text())
+    con.execute((ROOT / "sql" / "raw_schema.sql").read_text(encoding="utf-8"))
     return con
 
 

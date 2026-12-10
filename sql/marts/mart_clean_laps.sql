@@ -34,6 +34,14 @@ laps AS (
     SELECT
         l.*,
         e.event_name,
+        -- circuit = the physical track. Event names are not identifiers: in 2026 the Spanish GP
+        -- moved to Madrid, Barcelona became the "Barcelona GP", and the "Bahrain GP" ran at Sepang.
+        -- FastF1 location names also vary by year (Monaco/Monte Carlo, Yas Island/Yas Marina).
+        CASE e.location                                         -- ← new
+            WHEN 'Monte Carlo' THEN 'Monaco'
+            WHEN 'Yas Island'  THEN 'Yas Marina'
+            ELSE e.location
+        END AS circuit,
         r.race_laps,
         -- previous lap's flag status for the same driver (Q4, Q7: restart laps are slow)
         LAG(l.track_status) OVER (
@@ -81,6 +89,7 @@ SELECT
     season,
     round,
     event_name,
+    circuit,                                                    -- ← new
     driver,
     team,
     lap_number,

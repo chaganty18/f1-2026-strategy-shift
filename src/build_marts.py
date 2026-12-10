@@ -14,7 +14,7 @@ MARTS_DIR = ROOT / "sql" / "marts"
 def main() -> None:
     con = duckdb.connect(str(DB_PATH))
     for path in sorted(MARTS_DIR.glob("*.sql")):
-        con.execute(path.read_text())
+        con.execute(path.read_text(encoding="utf-8"))
         name = path.stem
         rows = con.execute(f"SELECT COUNT(*) FROM {name}").fetchall()[0][0]
         print(f"built {name}: {rows:,} rows")
