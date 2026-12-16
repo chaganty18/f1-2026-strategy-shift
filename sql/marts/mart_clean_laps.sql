@@ -36,8 +36,10 @@ laps AS (
         e.event_name,
         -- circuit = the physical track. Event names are not identifiers: in 2026 the Spanish GP
         -- moved to Madrid, Barcelona became the "Barcelona GP", and the "Bahrain GP" ran at Sepang.
-        -- FastF1 location names also vary by year (Monaco/Monte Carlo, Yas Island/Yas Marina).
+        -- FastF1 location names also vary by year (Miami/Miami Gardens, Monaco/Monte Carlo,
+        -- Yas Island/Yas Marina).
         CASE e.location
+            WHEN 'Miami'       THEN 'Miami Gardens'
             WHEN 'Monte Carlo' THEN 'Monaco'
             WHEN 'Yas Island'  THEN 'Yas Marina'
             ELSE e.location
