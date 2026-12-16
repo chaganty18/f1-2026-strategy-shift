@@ -357,3 +357,25 @@ def missed_safety_cars(decisions: pd.DataFrame, min_gain_s: float = 1.0) -> pd.D
                   & (decisions.pit_now_gain_s >= min_gain_s)]
     return m[["season", "round", "circuit", "driver", "team", "lap", "compound", "tyre_age",
               "pit_now_gain_s", "regret_s", "best_option"]].sort_values("regret_s", ascending=False)
+
+
+def safety_car_events(decisions: pd.DataFrame, min_cost_s: float = 1.0, herd_share: float = 0.75) -> pd.DataFrame:
+    """
+    One row per (driver, SC/VSC period) in which the driver stayed out, with the summed regret.
+    `herd` marks periods where most of the graded field also stayed out: those usually reflect
+    track position (not modelled) rather than a team error.
+    """
+    n = decisions[(decisions.state != GREEN) & (decisions.action == "stay")].sort_values(
+        ["season", "round", "driver", "lap"]).copy()
+    if n.empty:
+        return pd.DataFrame()
+    n["period"] = n.groupby(["season", "round", "driver"]).lap.diff().ne(1).cumsum()
+    ev = (n.groupby(["season", "round", "circuit", "driver", "team", "period"])
+           .agg(first_lap=("lap", "min"), laps=("lap", "size"), cost_s=("regret_s", "sum"))
+           .reset_index())
+    ev["cars_staying_out"] = ev.groupby(["season", "round", "first_lap"]).driver.transform("count")
+    field = decisions.groupby(["season", "round"]).driver.nunique().rename("field")
+    ev = ev.merge(field, on=["season", "round"])
+    ev["share_staying"] = ev.cars_staying_out / ev.field
+    ev["herd"] = ev.share_staying >= herd_share
+    return ev[ev.cost_s >= min_cost_s].sort_values("cost_s", ascending=False).drop(columns="period")

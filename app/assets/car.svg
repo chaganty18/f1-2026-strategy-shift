@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" role="img" aria-label="Illustration of a generic open-wheel race car">
+  <!-- original, generic open-wheel race car (no team livery) -->
+  <ellipse cx="320" cy="168" rx="290" ry="9" fill="#000" opacity="0.25"/>
+  <!-- speed lines -->
+  <g stroke="#9aa4b2" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="0" y1="96" x2="44" y2="96"/><line x1="10" y1="118" x2="60" y2="118"/><line x1="0" y1="140" x2="36" y2="140"/>
+  </g>
+  <!-- rear wing -->
+  <rect x="538" y="56" width="70" height="12" rx="3" fill="#e6e9ee"/>
+  <rect x="542" y="72" width="62" height="7" rx="3" fill="#e6e9ee"/>
+  <rect x="598" y="48" width="10" height="92" rx="2" fill="#9aa1ac"/>
+  <rect x="560" y="79" width="8" height="52" fill="#9aa1ac"/>
+  <!-- floor -->
+  <path d="M70 146 L560 146 L566 152 L70 152 Z" fill="#14161a"/>
+  <!-- body -->
+  <path d="M46 138 C90 132 150 128 210 122 L250 112 C270 100 300 92 330 90 L356 72 C364 66 376 66 384 72 L404 92
+           C440 94 480 100 520 110 L560 120 L566 146 L120 146 C90 146 64 144 46 138 Z" fill="#e6e9ee"/>
+  <!-- accent stripe -->
+  <path d="M60 138 C120 132 180 128 240 120 L520 122 L540 132 L60 142 Z" fill="#ec4647"/>
+  <!-- sidepod highlight -->
+  <path d="M260 116 C300 104 360 100 420 104 L470 112 L260 122 Z" fill="#cdd2da"/>
+  <!-- halo + helmet -->
+  <circle cx="356" cy="86" r="11" fill="#f2a600"/>
+  <rect x="348" y="82" width="16" height="5" rx="2" fill="#1f2228"/>
+  <path d="M318 98 C330 70 378 64 404 92" fill="none" stroke="#5b626d" stroke-width="6" stroke-linecap="round"/>
+  <!-- front wing -->
+  <rect x="22" y="146" width="96" height="8" rx="3" fill="#e6e9ee"/>
+  <rect x="22" y="134" width="8" height="22" rx="2" fill="#9aa1ac"/>
+  <!-- wheels -->
+  <g>
+    <circle cx="150" cy="136" r="30" fill="#16181c"/>
+    <circle cx="150" cy="136" r="23" fill="none" stroke="#ec4647" stroke-width="4"/>
+    <circle cx="150" cy="136" r="13" fill="#8a929e"/>
+    <circle cx="150" cy="136" r="4" fill="#16181c"/>
+  </g>
+  <g>
+    <circle cx="500" cy="132" r="34" fill="#16181c"/>
+    <circle cx="500" cy="132" r="26" fill="none" stroke="#ec4647" stroke-width="4"/>
+    <circle cx="500" cy="132" r="15" fill="#8a929e"/>
+    <circle cx="500" cy="132" r="5" fill="#16181c"/>
+  </g>
+</svg>
