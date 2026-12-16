@@ -37,7 +37,7 @@ laps AS (
         -- circuit = the physical track. Event names are not identifiers: in 2026 the Spanish GP
         -- moved to Madrid, Barcelona became the "Barcelona GP", and the "Bahrain GP" ran at Sepang.
         -- FastF1 location names also vary by year (Monaco/Monte Carlo, Yas Island/Yas Marina).
-        CASE e.location                                         -- ← new
+        CASE e.location
             WHEN 'Monte Carlo' THEN 'Monaco'
             WHEN 'Yas Island'  THEN 'Yas Marina'
             ELSE e.location
@@ -82,14 +82,20 @@ with_median AS (
         *,
         MEDIAN(lap_time_s) OVER (PARTITION BY season, round, driver, stint) AS stint_median_s
     FROM filtered
+),
+
+-- Step 6: Pirelli compound nominations (sql/seeds/pirelli_compounds.csv; 2025-2026 only)
+compounds AS (
+    SELECT season, round, hard_c, medium_c, soft_c
+    FROM seed_pirelli_compounds
 )
 
--- Step 6: final columns + 107% outlier rule (traffic, mistakes)
+-- Step 7: final columns + 107% outlier rule (traffic, mistakes)
 SELECT
     season,
     round,
     event_name,
-    circuit,                                                    -- ← new
+    circuit,
     driver,
     team,
     lap_number,
@@ -97,6 +103,14 @@ SELECT
     stint,
     stint_lap,
     compound,
+    -- Pirelli C-number behind the SOFT/MEDIUM/HARD label (C1 hardest). NULL before 2025.
+    -- Note: the 2025 range ran C1-C6, 2026 C1-C5 on new tyres; numbers are "similarly positioned",
+    -- not identical rubber across years.
+    CASE compound
+        WHEN 'HARD'   THEN c.hard_c
+        WHEN 'MEDIUM' THEN c.medium_c
+        WHEN 'SOFT'   THEN c.soft_c
+    END                                          AS c_number,
     tyre_life,                                                  -- Q9: true age of the set, use this for degradation
     fresh_tyre,
     position,
@@ -105,5 +119,6 @@ SELECT
     ROUND(lap_number * 1.0 / race_laps, 4)       AS race_lap_fraction,   -- race progress / track evolution
     stint_median_s,
     (season = 2024 AND round = 8)                AS is_atypical_race    -- Q6: Monaco 2024, managed pace
-FROM with_median
+FROM with_median m
+LEFT JOIN compounds c USING (season, round)
 WHERE lap_time_s <= 1.07 * stint_median_s;

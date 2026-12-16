@@ -1,0 +1,48 @@
+season,round,circuit,hard_c,medium_c,soft_c,source_url
+2025,1,Melbourne,3,4,5,https://pirelli.com/tyres/es-ar/news/2025/04/09/pirelli-apuesta-por-opciones-blandas-para-miami-e-imola
+2025,2,Shanghai,2,3,4,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-chinese-grand-prix.6yy4SvLV4JKr2GQ39wJPa1
+2025,3,Suzuka,1,2,3,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,4,Sakhir,1,2,3,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,5,Jeddah,3,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-saudi-arabian-grand.51lzVd1cvHKJoZ7S6VLGQr.html
+2025,6,Miami Gardens,3,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-miami-grand-prix.1PVJRhU0GRuJZ7yvWOzq5V
+2025,7,Imola,4,5,6,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,8,Monaco,4,5,6,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,9,Barcelona,1,2,3,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,10,Montréal,4,5,6,https://press.pirelli.com/from-monaco-to-montreal-all-the-compounds-in-play/
+2025,11,Spielberg,3,4,5,https://press.pirelli.com/both-new-and-familiar-for-spielberg-to-budapest/
+2025,12,Silverstone,2,3,4,https://press.pirelli.com/both-new-and-familiar-for-spielberg-to-budapest/
+2025,13,Spa-Francorchamps,1,3,4,https://www.formula1.com/en/latest/article/pirelli-boss-isola-explains-jump-in-compounds-for-austin-and-mexico-city.6Vg3wKuNRHscMiwkH2Yqcw
+2025,14,Budapest,3,4,5,https://press.pirelli.com/both-new-and-familiar-for-spielberg-to-budapest/
+2025,15,Zandvoort,2,3,4,https://speedcafe.com/f1-news-2025-pirelli-confirms-compound-choices-for-final-ten-races/
+2025,16,Monza,3,4,5,https://www.autoracing1.com/?p=456701
+2025,17,Baku,4,5,6,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-azerbaijan-grand.137gQOhmf7W3otBHh8YmlE
+2025,18,Marina Bay,3,4,5,https://www.autoracing1.com/?p=456701
+2025,19,Austin,1,3,4,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-united-states-grand.iA1RRCtPcRcMlIZqdQP3G
+2025,20,Mexico City,2,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-mexico-city-grand.321Njw4EBFbhCUVrZWOb6f
+2025,21,São Paulo,2,3,4,https://press.pirelli.com/harder-compounds-for-the-sao-paulo-sprint-weekend/
+2025,22,Las Vegas,3,4,5,https://www.autoracing1.com/?p=456701
+2025,23,Lusail,1,2,3,https://www.autoracing1.com/?p=456701
+2025,24,Yas Marina,3,4,5,https://www.autoracing1.com/?p=456701
+2026,1,Melbourne,3,4,5,https://www.pitpass.com/80783/Pirelli-reveals-compounds-for-first-three-races-of-2026
+2026,2,Shanghai,2,3,4,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-chinese-grand-prix.3XkKc3AWcBACR36IhWpKOS
+2026,3,Suzuka,1,2,3,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-japanese-grand-prix.4V0p1BrC3PbEiWNzsivaSr.4V0p1BrC3PbEiWNzsivaSr.4V0p1BrC3PbEiWNzsivaSr
+2026,4,Miami Gardens,3,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-miami-grand-prix.3IDiDRC753kNe02Qwia4V1
+2026,5,Montréal,3,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-canadian-grand-prix.2Olo6kVcWh1n3FfU0OancF
+2026,6,Monaco,3,4,5,https://press.pirelli.com/the-tyre-compound-selections-for-monte-carlo-and-barcelona/
+2026,7,Barcelona,2,3,4,https://press.pirelli.com/the-tyre-compound-selections-for-monte-carlo-and-barcelona/
+2026,8,Spielberg,3,4,5,https://press.pirelli.com/the-full-pirelli-range-for-spielberg-and-silverstone/
+2026,9,Silverstone,1,2,3,https://press.pirelli.com/the-full-pirelli-range-for-spielberg-and-silverstone/
+2026,10,Spa-Francorchamps,2,3,4,https://press.pirelli.com/the-compounds-selected-for-belgium-and-hungary/
+2026,11,Budapest,3,4,5,https://press.pirelli.com/the-compounds-selected-for-belgium-and-hungary/
+2026,12,Zandvoort,2,3,4,https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/
+2026,13,Monza,3,4,5,https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/
+2026,14,Madrid,2,3,4,https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/
+2026,15,Baku,3,4,5,https://racingnews365.com/pirelli-make-key-decision-ahead-of-malaysia-f1-return
+2026,16,Kuala Lumpur,2,3,4,https://racingnews365.com/pirelli-make-key-decision-ahead-of-malaysia-f1-return
+2026,17,Marina Bay,3,4,5,https://racingnews365.com/pirelli-make-key-decision-ahead-of-malaysia-f1-return
+2026,18,Austin,2,3,4,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-united-states-grand-prix.44LKddYSbUJK1LxMAa6VLI
+2026,19,Mexico City,3,4,5,https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-mexico-city-grand-prix.3a3o08HqrmdQ9IqXYUwJrH
+2026,20,São Paulo,3,4,5,https://formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-sao-paulo-grand-prix.bjn9KJgqDprqvVr9z7i5V
+2026,21,Las Vegas,3,4,5,https://www.tyrepress.com/2026/11/pirelli-confirms-tyre-compound-selections-for-final-rounds-of-2026-f1-season/
+2026,22,Lusail,1,2,3,https://www.tyrepress.com/2026/11/pirelli-confirms-tyre-compound-selections-for-final-rounds-of-2026-f1-season/
+2026,23,Yas Marina,3,4,5,https://www.tyrepress.com/2026/11/pirelli-confirms-tyre-compound-selections-for-final-rounds-of-2026-f1-season/
