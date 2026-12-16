@@ -215,7 +215,8 @@ with c2:
                                      hovertemplate="%{y}: %{x:.3f} s/lap<extra>" + str(season) + "</extra>"))
         st.plotly_chart(lib.style(fig, max(320, 26 * len(paired) + 90), "Wear (s/lap)", legend_right=True), width="stretch")
     else:
-        st.info("Too few tracks used this tyre in both years to compare.")
+        st.info(f"Only {len(paired)} track(s) had enough laps on the {comp.lower()} in both 2025 and 2026 for a fair "
+                "comparison, too few to test. In 2026 this tyre was often used for short stints only.")
 
 if len(paired) >= 3:
     p = wilcoxon(paired[2025], paired[2026]).pvalue

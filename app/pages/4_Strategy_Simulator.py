@@ -82,8 +82,11 @@ if ranked.empty:
 flex, fixed, p_sc, p_vsc = monte_carlo(race.season, race["round"], pit_loss, factor, window, n_sims)
 
 flex["gap_s"] = flex.race_time_s - flex.groupby("sim").race_time_s.transform("min")
+# a plan "wins" a simulated race if it is fastest; exact ties share the win (3-way tie = a third each)
+won = (flex.gap_s < 1e-6).astype(float)
+flex["win"] = won / won.groupby(flex.sim).transform("sum")
 summary = (flex.groupby("strategy")
-               .agg(win_share=("gap_s", lambda x: (x == 0).mean()), median_gap_s=("gap_s", "median"),
+               .agg(win_share=("win", "mean"), median_gap_s=("gap_s", "median"),
                     p90_gap_s=("gap_s", lambda x: x.quantile(0.9)))
                .sort_values(["win_share", "median_gap_s"], ascending=[False, True]))
 summary["saved_by_reacting_s"] = (fixed.groupby("strategy").race_time_s.mean()
@@ -116,6 +119,11 @@ if {1, 2} <= set(best_by_stops.index):
     else:
         why.append(f"In a race with no Safety Car, the best **one-stop** plan beats the best two-stop by "
                    f"**{-diff:.1f} s**: an extra stop costs about {pit_loss:.0f} s, more than fresh tyres can win back.")
+elif set(best_by_stops.index) == {2}:
+    why.append("No one-stop plan is possible here: one set of tyres can't last that long without going beyond the "
+               "longest stints seen in real races, so two stops it is.")
+elif set(best_by_stops.index) == {1}:
+    why.append("Only one-stop plans fit here: a second stop can't pay for itself within the tyre limits seen in real races.")
 why.append(f"Safety Cars appeared in **{p_sc:.0%}** of the simulated races and VSCs in **{p_vsc:.0%}**. Being ready to pit "
            f"early under one saves this plan about **{pk.saved_by_reacting_s:.1f} s** on average.")
 if summary.win_share.iloc[0] < 0.5 and len(summary) > 1:
@@ -135,7 +143,8 @@ fig = go.Figure(go.Bar(
     hovertemplate="%{y}<br>fastest in %{x:.0%} of simulated races<extra></extra>"))
 fig.update_xaxes(tickformat=".0%", range=[0, max(0.05, s.win_share.max()) * 1.18])
 st.plotly_chart(lib.style(fig, 46 * len(s) + 80, "Share of simulated races won"), width="stretch")
-lib.howto("longer bar = this plan was the fastest more often. My pick is highlighted in red.")
+lib.howto("longer bar = this plan was the fastest more often. My pick is highlighted in red. When plans finish in "
+          "exactly the same time (common when there's no Safety Car), they share that win, so the bars add up to 100%.")
 
 st.markdown("#### All plans compared")
 st.dataframe(pd.DataFrame({

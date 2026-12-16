@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import DB_PATH, ROOT
+import src.models.degradation as dm
 from src.models.degradation import check_tyre_model, compound_counts, fit_race_model, fit_race_model_physical
 from src.simulator.grader import driver_report, grade_season, safety_car_events, stop_report
 from src.simulator.params import max_stint, safety_car_model
@@ -21,6 +22,7 @@ from src.simulator.race import DRY
 
 OUT = ROOT / "app" / "data"
 GRADE_SEASON = 2026
+WEAR_MIN_LAPS = 50       # same-track wear comparison uses the notebook 02 threshold (>= 50 clean laps)
 
 
 def q(sql):
@@ -53,11 +55,19 @@ def tyre_rows(races: pd.DataFrame, clean: pd.DataFrame) -> tuple[pd.DataFrame, p
                     if np.isfinite(free.offset_s.get("HARD", np.nan)) else np.nan,
                     f"free_deg_{c}": free.deg_s_per_lap[c]}
         models.append(row)
-        counts = compound_counts(laps)
+        # wear per compound for the 2026-shift page: looser threshold, like notebook 02
+        old = dm.MIN_LAPS
+        try:
+            dm.MIN_LAPS = WEAR_MIN_LAPS
+            wear, counts = fit_race_model(laps), compound_counts(laps)
+        except ValueError:
+            continue
+        finally:
+            dm.MIN_LAPS = old
         for c in DRY:
-            if np.isfinite(free.deg_s_per_lap[c]):
+            if np.isfinite(wear.deg_s_per_lap[c]):
                 deg.append({"season": r.season, "round": r.round, "circuit": r.circuit, "compound": c,
-                            "deg_s_per_lap": free.deg_s_per_lap[c], "laps": int(counts.loc[c, "laps"])})
+                            "deg_s_per_lap": wear.deg_s_per_lap[c], "laps": int(counts.loc[c, "laps"])})
     return pd.DataFrame(models), pd.DataFrame(deg)
 
 
