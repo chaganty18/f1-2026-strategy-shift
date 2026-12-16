@@ -96,6 +96,39 @@ def test_rare_compound_is_dropped_and_physics_check_passes():
     assert check_tyre_model(m) == []
 
 
+def test_physical_fit_matches_free_fit_when_data_is_physical():
+    from src.models.degradation import fit_race_model_physical
+    laps = _synthetic_race()
+    free, phys = fit_race_model(laps), fit_race_model_physical(laps)
+    for c in ("SOFT", "MEDIUM", "HARD"):
+        assert phys.deg_s_per_lap[c] == pytest.approx(free.deg_s_per_lap[c], abs=1e-6)
+        assert (phys.offset_s[c] - phys.offset_s["HARD"]) == pytest.approx(
+            free.offset_s[c] - free.offset_s["HARD"], abs=1e-6)
+    assert phys.fuel_s_per_lap == pytest.approx(free.fuel_s_per_lap, abs=1e-6)
+
+
+def test_physical_fit_repairs_an_impossible_race():
+    """Data where mediums look slower AND longer-lasting than hards: the free fit breaks physics."""
+    from src.models.degradation import check_tyre_model, fit_race_model_physical
+    rng = np.random.default_rng(3)
+    truth_off = {"SOFT": -0.6, "MEDIUM": 0.4, "HARD": 0.0}           # medium slower than hard...
+    truth_deg = {"SOFT": 0.10, "MEDIUM": 0.02, "HARD": 0.05}          # ...and wearing slower
+    rows = []
+    for d in range(16):
+        pit = rng.integers(15, 35)
+        first, second = ["SOFT", "MEDIUM"][d % 2], "HARD"
+        for lap in range(2, 51):
+            comp, age = (first, lap - 1) if lap <= pit else (second, lap - pit)
+            t = 90 + truth_off[comp] + truth_deg[comp] * age + 0.05 * (50 - lap) + rng.normal(0, 0.15)
+            rows.append((f"D{d:02d}", comp, age, 50 - lap, t))
+    laps = pd.DataFrame(rows, columns=["driver", "compound", "tyre_life", "laps_remaining", "lap_time_s"])
+    assert check_tyre_model(fit_race_model(laps)) != []
+    phys = fit_race_model_physical(laps)
+    assert check_tyre_model(phys) == []
+    assert phys.offset_s["MEDIUM"] <= phys.offset_s["HARD"] + 1e-9
+    assert phys.deg_s_per_lap["MEDIUM"] >= phys.deg_s_per_lap["HARD"] - 1e-9
+
+
 def test_physics_check_flags_impossible_model():
     from src.models.degradation import check_tyre_model
     bad = TyreModel(76.6, 0.058, {"SOFT": 1.49, "MEDIUM": 2.01, "HARD": 0.0},
