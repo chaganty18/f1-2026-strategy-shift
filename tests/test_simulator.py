@@ -101,3 +101,49 @@ def test_physics_check_flags_impossible_model():
     bad = TyreModel(76.6, 0.058, {"SOFT": 1.49, "MEDIUM": 2.01, "HARD": 0.0},
                     {"SOFT": 0.096, "MEDIUM": 0.065, "HARD": 0.322})   # the Barcelona 2025 fit
     assert len(check_tyre_model(bad)) >= 2
+
+
+# ---------- Monte Carlo ----------
+from src.simulator.monte_carlo import (SafetyCarModel, make_flexible, sample_lap_states,
+                                       simulate, summarise)
+from src.simulator.race import VSC
+
+
+def test_no_safety_cars_when_rates_are_zero():
+    states = sample_lap_states(50, SafetyCarModel(0, 0, 0, 0), n_sims=200)
+    assert (states == GREEN).all()
+
+
+def test_safety_car_frequency_and_length():
+    scm = SafetyCarModel(p_lap1_sc=0.2, p_lap1_vsc=0.0, sc_rate=0.0, vsc_rate=0.0, sc_mean_laps=4.0)
+    states = sample_lap_states(30, scm, n_sims=20000, seed=1)
+    assert (states[:, 0] == SC).mean() == pytest.approx(0.2, abs=0.02)
+    with_sc = states[states[:, 0] == SC]
+    assert (with_sc == SC).sum(axis=1).mean() == pytest.approx(4.0, abs=0.3)
+
+
+def test_flexible_moves_stop_to_safety_car():
+    s = Strategy((("MEDIUM", 25), ("HARD", 25)))
+    state = np.full(50, GREEN); state[19:22] = SC            # SC on laps 20-22, planned stop lap 25
+    assert make_flexible(s, state, window=8).pit_laps == [20]
+    state2 = np.full(50, GREEN); state2[9] = SC              # SC on lap 10: outside the window
+    assert make_flexible(s, state2, window=8).pit_laps == [25]
+
+
+def test_flexible_beats_fixed_when_safety_cars_are_common():
+    scm = SafetyCarModel(0.1, 0.0, 0.03, 0.02)
+    states = sample_lap_states(50, scm, n_sims=300, seed=2)
+    s = [Strategy((("MEDIUM", 25), ("HARD", 25)))]
+    fixed = simulate(s, TYRE, 50, 22, states, flexible=False)
+    flex = simulate(s, TYRE, 50, 22, states, flexible=True)
+    assert flex.race_time_s.mean() < fixed.race_time_s.mean()          # better on average
+    changed = flex.race_time_s.values != fixed.race_time_s.values
+    # not better in *every* race: stopping early can leave a longer, more worn final stint
+    assert (flex.race_time_s.values[changed] < fixed.race_time_s.values[changed]).mean() > 0.5
+
+
+def test_summary_win_shares_sum_to_one():
+    states = sample_lap_states(50, SafetyCarModel(0.1, 0.0, 0.02, 0.02), n_sims=100, seed=3)
+    s = [Strategy((("MEDIUM", 25), ("HARD", 25))), Strategy((("SOFT", 15), ("MEDIUM", 20), ("HARD", 15)))]
+    summ = summarise(simulate(s, TYRE, 50, 22, states))
+    assert summ["win_share"].sum() == pytest.approx(1.0)
