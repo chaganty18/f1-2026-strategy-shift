@@ -174,9 +174,22 @@ TYRE_NAMES = {"SOFT": "Soft", "MEDIUM": "Medium", "HARD": "Hard", "S": "Soft", "
 
 GLOSSARY = {
     "Pit stop": "The car drives into the pit lane for fresh tyres. It costs about 20–30 seconds compared with staying on track.",
-    "Tyre compounds": "Pirelli brings three dry tyres to each race. **Soft** (red) is fastest but wears out quickly, "
-                      "**Medium** (yellow) is in between, **Hard** (blue here) is slowest but lasts longest. "
-                      "Every car must use at least two different ones in a dry race.",
+    "Tyre compounds": "Pirelli makes five dry tyres, from C1 (hardest) to C5 (softest), and brings three of them to each "
+                      "race, labelled **Soft** (red), **Medium** (yellow) and **Hard** (white on TV, blue in this app). "
+                      "Every car must use at least two different dry tyres in a dry race, so every driver stops at least once.",
+    "Why use the soft?": "Most grip, so it's the fastest tyre for the first few laps, but it wears out quickly. Teams use it "
+                         "for qualifying, for short stints, and late in a race (for example after a Safety Car) when a burst "
+                         "of speed matters more than lasting long.",
+    "Why use the medium?": "The all-rounder: good speed and a decent lifespan. It's a common starting tyre and a safe "
+                           "choice when teams want flexibility.",
+    "Why use the hard?": "Slowest when new but lasts the longest, so a car can run a long stint and stop fewer times. "
+                         "Teams pick it for long final stints and on rough or hot tracks that wear tyres out fast.",
+    "Why different tyres at each track": "Rough, high-speed tracks (like Silverstone) eat tyres, so Pirelli brings its "
+                                         "hardest three (C1, C2, C3). Smooth street tracks (like Melbourne) are gentle, so "
+                                         "it brings the softest three (C3, C4, C5). That's why a 'soft' at one race can be "
+                                         "a 'hard' at another.",
+    "Wet tyres": "Intermediates (green) for a damp track and full wets (blue) for heavy rain. This project leaves out "
+                 "wet races, because changing weather makes tyre wear impossible to compare.",
     "Stint": "The laps a car does on one set of tyres, between pit stops.",
     "Tyre wear (degradation)": "Tyres get slower as they age. A wear of 0.05 s/lap means each lap is 0.05 s slower than the one before.",
     "Safety Car (SC)": "After a crash, a Safety Car leads the field at low speed. Everyone is slow, so a pit stop costs much less time.",

@@ -67,6 +67,8 @@ a.ncard .t{font-weight:800;font-size:1.1rem;margin:6px 0 4px}
 a.ncard .b{color:#555;font-size:.93rem}
 a.ncard .go{color:#ec4647;font-weight:800;font-size:.9rem;margin-top:10px}
 @media (max-width:1000px){.story,.find,.nav{grid-template-columns:1fr}.spot{flex-direction:column;align-items:flex-start}}
+.ncard.newbie{display:flex;align-items:center;gap:18px;margin:6px 0 14px;border-left:6px solid #ec4647}
+.ncard.newbie .go{margin-left:auto;white-space:nowrap}
 </style>
 """, unsafe_allow_html=True)
 
@@ -79,6 +81,7 @@ st.markdown(f"""
   work, then built my own strategy engine and graded every 2026 pit-wall call.</p>
   <a class="cta primary" href="Strategy_Simulator" target="_self">▶ Be the strategist</a>
   <a class="cta ghost" href="Strategy_Grades" target="_self">📝 See the report card</a>
+  <a class="cta ghost" href="Start_Here" target="_self">🏁 New to F1? Start here</a>
   <img src="{lib.svg_data_uri('car.svg')}" alt="race car illustration">
   <div class="hstats">
     <div class="hstat"><div class="v">{n_races}</div><div class="k">dry races analysed ({n_seasons} seasons)</div></div>
@@ -140,6 +143,10 @@ st.markdown("""
 
 # ---------------------------------------------------------------- explore
 st.markdown('<div class="sec">EXPLORE</div><div class="sech">Pick a page</div>', unsafe_allow_html=True)
+st.markdown('<div class="newwrap"><a class="ncard newbie" href="Start_Here" target="_self"><div class="i">🏁</div><div>'
+            '<div class="t">New to F1? Start here: F1 in 5 minutes</div>'
+            '<div class="b">Never watched a race? Tyres, pit stops and Safety Cars explained simply, before you explore.</div>'
+            '</div><div class="go">Open →</div></a></div>', unsafe_allow_html=True)
 cards = [
     ("Strategy_Simulator", "🎲", "Strategy simulator", "Be the strategist: test tyre plans over thousands of virtual races."),
     ("Strategy_Grades", "📝", "Strategy report card", "Every 2026 pit-wall call graded A to F, with race replays."),
@@ -155,6 +162,6 @@ st.markdown('<div class="nav">' + "".join(
 
 st.markdown(" ")
 lib.checker()
-st.caption("New to F1? Open the **📖 Jargon buster** in the sidebar. Unofficial fan project, not associated with "
+st.caption("New to F1? Open **Start here**, or the **📖 Jargon buster** in the sidebar. Unofficial fan project, not associated with "
            "Formula 1. Timing data via FastF1; Formula 1 data © Formula One World Championship Ltd. "
            "Built by Sricharan Chaganty · github.com/chaganty18/f1-2026-strategy-shift")
