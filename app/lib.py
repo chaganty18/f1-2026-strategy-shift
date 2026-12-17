@@ -254,9 +254,6 @@ def style_page():
             st.logo(str(ASSETS / "car.svg"), size="large")
         except Exception:
             pass
-    with st.sidebar.expander("📖 Jargon buster", expanded=False):
-        for term, text in GLOSSARY.items():
-            st.markdown(f"**{term}**: {text}")
 
 
 def hero(title: str, subtitle: str, tag: str = "F1 · 2022–2026"):

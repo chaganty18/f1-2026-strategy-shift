@@ -173,8 +173,18 @@ st.markdown(
     "- **Grades** in the report card: "
     + " ".join(f"{lib.badge(g)}" for g in "ABCDF")
     + " from spot on to very costly, based on the seconds a call was expected to lose.\n"
-    "- **Stuck on a word?** Open the **📖 Jargon buster** in the sidebar on any page.",
+    "- **Stuck on a word?** Every term used in the app is explained in the glossary below.",
     unsafe_allow_html=True)
+
+# ---------------------------------------------------------------- 8. glossary
+st.markdown('<div class="sec">8 · GLOSSARY</div>', unsafe_allow_html=True)
+st.header("Words you'll see in this app")
+st.markdown("Every term the app uses, in plain words. Come back here whenever something on another page isn't clear.")
+cols = st.columns(2)
+for i, (term, text) in enumerate(lib.GLOSSARY.items()):
+    with cols[i % 2]:
+        with st.container(border=True):
+            st.markdown(f"**{term}**  \n{text}")
 
 st.markdown(" ")
 st.markdown("**Where to go next:** the **Race explorer** to replay a race, the **Strategy simulator** to be the "

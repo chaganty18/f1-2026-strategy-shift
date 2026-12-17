@@ -162,6 +162,6 @@ st.markdown('<div class="nav">' + "".join(
 
 st.markdown(" ")
 lib.checker()
-st.caption("New to F1? Open **Start here**, or the **📖 Jargon buster** in the sidebar. Unofficial fan project, not associated with "
+st.caption("New to F1? Open **Start here** for a 5-minute guide and a glossary of every term. Unofficial fan project, not associated with "
            "Formula 1. Timing data via FastF1; Formula 1 data © Formula One World Championship Ltd. "
            "Built by Sricharan Chaganty · github.com/chaganty18/f1-2026-strategy-shift")
