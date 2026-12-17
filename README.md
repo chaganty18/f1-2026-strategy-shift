@@ -72,6 +72,8 @@ shift was a genuine strategy change.
 
 The grader scores 14,932 lap-by-lap decisions across 20 dry 2026 races. Monaco is not graded, because strategy there is decided by track position.
 
+![How the grader scores one decision: expected rest-of-race time for staying out versus pitting onto each tyre, regret as the gap to the best option, summed over every lap](reports/figures/grader.svg)
+
 - **It found the season's most debated call without being told about it.** At Melbourne, Ferrari kept
   both cars out under the second Virtual Safety Car while rivals pitted. The grader estimates the call
   cost about **10 s per car**, almost all of it from staying out, not from the stop itself. Ferrari's
@@ -145,12 +147,7 @@ Barcelona hosted the Barcelona Grand Prix.
 
 ## Method
 
-```
-FastF1 ──> DuckDB raw layer ──> SQL marts ──> models ──> simulator ──> grader ──> app data ──> Streamlit
-           (idempotent,         (clean laps,   (tyre,     (race time,   (per-lap     (small
-            rate-limit aware)    pit stops,     pit loss,  optimizer,    regret)      parquet
-                                 race status)   SC risk)   Monte Carlo)               files)
-```
+![Architecture: FastF1 data to DuckDB, SQL marts, models, strategy engine, grader and the Streamlit app](reports/figures/architecture.svg)
 
 | Component | Approach |
 |---|---|
