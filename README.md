@@ -2,6 +2,8 @@
 
 **F1 race strategy analytics across the 2026 regulation change**
 
+[![tests](https://github.com/chaganty18/f1-2026-strategy-shift/actions/workflows/tests.yml/badge.svg)](https://github.com/chaganty18/f1-2026-strategy-shift/actions/workflows/tests.yml)
+
 [Live app](https://f1-2026-strategy.streamlit.app) · [Code](https://github.com/chaganty18/f1-2026-strategy-shift) · Python · SQL (DuckDB) · statsmodels · LightGBM · Streamlit
 
 ![The live app](reports/figures/app_home.png)
